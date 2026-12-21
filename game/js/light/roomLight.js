@@ -40,14 +40,35 @@ export function applyRoomLight(ctx, s, time) {
     const v = Math.round(255 * flicker);
     ctx.fillStyle = `rgb(${v},${Math.round(v * 0.94)},${Math.round(v * 0.84)})`;
     ctx.fillRect(0, 0, ROOM_W, ROOM_H);
-    const fall = ctx.createRadialGradient(BULB.x, BULB.y + 60, 40, BULB.x - 160, BULB.y + 260, 900);
-    fall.addColorStop(0, 'rgb(255,255,255)');
-    fall.addColorStop(0.35, 'rgb(236,232,226)');
-    fall.addColorStop(0.7, 'rgb(96,120,150)');
-    fall.addColorStop(1, 'rgb(40,58,84)');
+    // one pool of light on the bench and the trays; the walls beyond it sink into blue-green shadow
+    const fall = ctx.createRadialGradient(800, 420, 30, 780, 400, 620);
+    fall.addColorStop(0, 'rgb(255,246,222)');
+    fall.addColorStop(0.32, 'rgb(250,226,184)');
+    fall.addColorStop(0.62, 'rgb(64,140,152)');
+    fall.addColorStop(1, 'rgb(18,62,76)');
     ctx.fillStyle = fall;
     ctx.fillRect(0, 0, ROOM_W, ROOM_H);
     ctx.globalCompositeOperation = 'lighter';
+    // where the bulb catches an edge: the bench's front lip and the door handle
+    const lip = ctx.createLinearGradient(250, 0, 980, 0);
+    lip.addColorStop(0, 'rgba(255,214,150,0)');
+    lip.addColorStop(0.65, 'rgba(255,214,150,0.55)');
+    lip.addColorStop(1, 'rgba(255,214,150,0.1)');
+    ctx.fillStyle = lip;
+    ctx.fillRect(250, 468, 728, 3);
+    ctx.fillStyle = 'rgba(255,220,160,0.5)';
+    ctx.fillRect(1136, 362, 4, 34);
+    ctx.globalCompositeOperation = 'lighter';
+    // the bulb's cone, faint in the air, from the flex down to the trays
+    const cone = ctx.createLinearGradient(0, BULB.y, 0, 470);
+    cone.addColorStop(0, 'rgba(255,236,190,0.22)');
+    cone.addColorStop(1, 'rgba(255,236,190,0.02)');
+    ctx.fillStyle = cone;
+    ctx.beginPath();
+    ctx.moveTo(BULB.x - 14, BULB.y + 8); ctx.lineTo(BULB.x + 14, BULB.y + 8);
+    ctx.lineTo(990, 470); ctx.lineTo(610, 470);
+    ctx.closePath();
+    ctx.fill();
     const glow = ctx.createRadialGradient(BULB.x, BULB.y, 2, BULB.x, BULB.y, 90);
     glow.addColorStop(0, 'rgba(255,255,236,0.7)');
     glow.addColorStop(1, 'rgba(255,255,236,0)');
@@ -55,7 +76,7 @@ export function applyRoomLight(ctx, s, time) {
     ctx.fillRect(BULB.x - 90, 0, 180, 150);
   }
   ctx.restore();
-  paintVignette(ctx, s.light === 'red' ? 0.62 : 0.4);
+  paintVignette(ctx, s.light === 'red' ? 0.62 : 0.6);
 }
 
 // Under the safelight the baths are dark mirrors: the lamp's reflection hides whatever lies on the bottom.

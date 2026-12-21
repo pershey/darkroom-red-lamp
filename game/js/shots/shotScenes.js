@@ -24,6 +24,7 @@ export function setUpShot(s, name) {
     s.dial = [2, 4, 7];
     s.selected = 'tongs';
     s.hover = 'tray-stop';
+    s.showTags = true; // Space held: look around
     s.message = { text: 'White bulb: the stop bath turns clear. Something brass lies on the bottom.', at: SHOT_TIME - 0.5 };
   } else if (name === 'calendar') {
     open(s, {});

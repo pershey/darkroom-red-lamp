@@ -1,6 +1,6 @@
-// Look around (hold Space, and for the first seconds of a new game): a brass plate on every lock and every clue,
-// so you can see at a glance what is locked, what is open and where the room is telling you something.
-import { ROOM_W, DIAL, DRAWER, KEYPAD, CALENDAR, TRAYS, SHELF, CABINET } from '../room/layout.js';
+// Look around (hold Space, and for the first seconds of a new game): a brass plate under each of the three locks,
+// so you can see at a glance what is locked and what is open. The clues are left for you to find.
+import { ROOM_W, DIAL, DRAWER, KEYPAD, CABINET } from '../room/layout.js';
 import { BRASS, brassPlate, paintPadlock } from './brassPanel.js';
 
 // Each plate hangs just under its thing, centred on (cx, y).
@@ -11,10 +11,8 @@ function tagsFor(s) {
     { ...lockTag(1, 'DIAL', s.cabinetOpen), cx: dial.x, y: dial.y },
     { ...lockTag(2, 'KEY', s.drawerOpen), cx: DRAWER.x + DRAWER.w / 2, y: DRAWER.y + DRAWER.h + 4 },
     { ...lockTag(3, 'KEYPAD', s.doorOpen), cx: KEYPAD.x + KEYPAD.w / 2, y: KEYPAD.y + KEYPAD.h + 6 },
-    { text: 'PENCIL RINGS', state: 'clue', cx: CALENDAR.x + CALENDAR.w / 2, y: CALENDAR.y + CALENDAR.h + 4 },
-    { text: 'NUMBERED BOTTLES', state: 'clue', cx: SHELF.x + SHELF.w / 2, y: SHELF.y + 16 },
   ];
-  if (s.keyInBath) tags.push({ text: 'WHAT LIES BELOW?', state: 'clue', cx: TRAYS[1].x + TRAYS[1].w / 2, y: TRAYS[1].y - 32 });
+  // the clues get no plates: they hide in plain sight, and finding them is the game
   return tags;
 }
 
