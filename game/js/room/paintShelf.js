@@ -1,6 +1,6 @@
 // The chemical shelf above the trays: four bottles, each with a big number on its label.
 import { SHELF } from './layout.js';
-import { SHELF_NOW } from '../story/puzzleKey.js';
+import { SHELF_NOW } from '../story/clueChain.js';
 import { bottlePath, BOTTLE_SIZE } from './bottleShapes.js';
 
 const GLASS = { flask: '#9fb8a0', jug: '#6f5a2e', tall: '#7b4a1c', cone: '#b9c6c8' };

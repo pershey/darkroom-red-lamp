@@ -71,21 +71,53 @@ function paintKeypad(ctx, s) {
   ctx.roundRect(x, y, w, h, 5);
   ctx.fill();
   ctx.fillStyle = '#0b1a10';
-  ctx.fillRect(x + 6, y + 6, w - 12, 14);
-  ctx.fillStyle = '#7dff9a';
-  ctx.font = 'bold 10px monospace';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText((s.keypad + '____').slice(0, 4), x + w / 2, y + 13);
+  ctx.fillRect(x + 6, y + 6, w - 12, 20);
+  const kw = (w - 20) / 3;
   for (let r = 0; r < 4; r++) {
     for (let c = 0; c < 3; c++) {
       ctx.fillStyle = '#9fa3a6';
-      ctx.fillRect(x + 8 + c * 16, y + 26 + r * 16, 13, 12);
+      ctx.fillRect(x + 7 + c * (kw + 3), y + 32 + r * 20, kw, 16);
+      ctx.fillStyle = '#2a2c2e';
+      ctx.font = 'bold 11px monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('123456789C0E'[r * 3 + c], x + 7 + c * (kw + 3) + kw / 2, y + 40 + r * 20);
     }
   }
-  ctx.fillStyle = '#d94a3a';
+}
+
+// Lit things carry their own light: the keypad's green display and the strip of corridor light under the door.
+// Painted after the room light, so the safelight does not swallow them.
+export function paintDoorGlow(ctx, s, time) {
+  if (s.doorOpen) return;
+  const { x, y, w } = KEYPAD;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  const g = ctx.createRadialGradient(x + w / 2, y + 16, 2, x + w / 2, y + 16, 60);
+  g.addColorStop(0, 'rgba(60,255,120,0.35)');
+  g.addColorStop(1, 'rgba(60,255,120,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(x - 40, y - 40, w + 80, 110);
+  ctx.restore();
+  ctx.fillStyle = '#06140a';
+  ctx.fillRect(x + 6, y + 6, w - 12, 20);
+  ctx.fillStyle = '#7dff9a';
+  ctx.shadowColor = '#3dff7a';
+  ctx.shadowBlur = 8;
+  ctx.font = 'bold 15px monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText((s.keypad + '----').slice(0, 4), x + w / 2, y + 17);
+  ctx.shadowBlur = 0;
+  // corridor light leaking under the door
+  const pulse = 0.75 + Math.sin(time * 0.7) * 0.1;
+  const L = ctx.createLinearGradient(0, DOOR.y + DOOR.h - 4, 0, DOOR.y + DOOR.h + 40);
+  L.addColorStop(0, `rgba(255,236,180,${pulse})`);
+  L.addColorStop(1, 'rgba(255,236,180,0)');
+  ctx.fillStyle = L;
   ctx.beginPath();
-  ctx.arc(x + w - 8, y + h - 5, 2.5, 0, Math.PI * 2);
+  ctx.moveTo(DOOR.x + 4, DOOR.y + DOOR.h - 4); ctx.lineTo(DOOR.x + DOOR.w - 4, DOOR.y + DOOR.h - 4);
+  ctx.lineTo(DOOR.x + DOOR.w + 40, DOOR.y + DOOR.h + 40); ctx.lineTo(DOOR.x - 40, DOOR.y + DOOR.h + 40);
   ctx.fill();
 }
 

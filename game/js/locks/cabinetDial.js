@@ -1,5 +1,5 @@
 // Lock 1: the cabinet's three-wheel dial. Wheels turn one notch per click or scroll, with a tick each notch.
-import { DIAL_CODE } from '../story/puzzleKey.js';
+import { DIAL_CODE } from '../story/clueChain.js';
 import { SAY } from '../story/roomLines.js';
 import { sfx } from '../audio/darkroomSounds.js';
 import { say } from '../core/say.js';

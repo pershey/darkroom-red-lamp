@@ -21,21 +21,21 @@ export function paintDebrief(ctx, s, now) {
   if (t <= 0) return;
   ctx.save();
   ctx.globalAlpha = t;
-  ctx.fillStyle = 'rgba(246,238,216,0.93)';
+  ctx.fillStyle = 'rgba(16,9,8,0.84)';
   ctx.fillRect(0, 0, ROOM_W, VIEW_H);
-  ctx.fillStyle = '#2a241c';
+  ctx.fillStyle = '#f6e6c8';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.font = 'bold 54px Georgia, serif';
   ctx.fillText('You step out into the light.', ROOM_W / 2, 150);
   ctx.font = 'italic 22px Georgia, serif';
-  ctx.fillStyle = '#6a5a44';
+  ctx.fillStyle = '#d99a84';
   ctx.fillText('The shelf remembered. So did you.', ROOM_W / 2, 205);
   const g = gradeOf(s);
-  ctx.fillStyle = '#8a2a1c';
+  ctx.fillStyle = '#ff6a4a';
   ctx.font = 'bold 40px "Courier New", monospace';
   ctx.fillText(g.name, ROOM_W / 2, 300);
-  ctx.fillStyle = '#4a4034';
+  ctx.fillStyle = '#cbb89a';
   ctx.font = '18px Georgia, serif';
   ctx.fillText(g.note, ROOM_W / 2, 342);
   const rows = [
@@ -48,12 +48,12 @@ export function paintDebrief(ctx, s, now) {
   ctx.font = '20px "Courier New", monospace';
   rows.forEach(([k, v], i) => {
     const y = 410 + i * 40;
-    ctx.fillStyle = '#3a3228';
+    ctx.fillStyle = '#eadcc4';
     ctx.textAlign = 'left';
     ctx.fillText(k, ROOM_W / 2 - 300, y);
     ctx.textAlign = 'right';
     ctx.fillText(v, ROOM_W / 2 + 300, y);
-    ctx.fillStyle = 'rgba(58,50,40,0.25)';
+    ctx.fillStyle = 'rgba(234,220,196,0.18)';
     ctx.fillRect(ROOM_W / 2 - 300, y + 18, 600, 1);
   });
   ctx.textAlign = 'center';

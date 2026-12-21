@@ -28,7 +28,7 @@ export const TRAYS = [
 ];
 export const SHELF = { x: 704, y: 266, w: 236 };
 export const DOOR = { x: 990, y: 112, w: 180, h: 500 };
-export const KEYPAD = { x: 1192, y: 318, w: 62, h: 92 };
+export const KEYPAD = { x: 1188, y: 312, w: 76, h: 116 };
 export const SWITCH = { x: 1198, y: 238, w: 44, h: 58 };
 
 // Clickable places, front to back (the first hit wins).

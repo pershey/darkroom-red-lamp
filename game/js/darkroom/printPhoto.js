@@ -1,7 +1,7 @@
 // The photograph on frame 4 of the last roll: the chemical shelf as it stood the night the photographer left.
 // It is black and white and a little soft: the bottle shapes read, the label numbers do not.
 // `developed` (0..1) is how far the image has come up in the developer.
-import { SHELF_IN_PHOTO } from '../story/puzzleKey.js';
+import { SHELF_IN_PHOTO } from '../story/clueChain.js';
 import { bottlePath, BOTTLE_SIZE } from '../room/bottleShapes.js';
 
 export function paintPrintPhoto(ctx, w, h, developed) {

@@ -1,5 +1,5 @@
 // Lock 3, the final one: the four-digit keypad beside the door. The code is the shelf as the photograph shows it.
-import { doorCode } from '../story/puzzleKey.js';
+import { doorCode } from '../story/clueChain.js';
 import { SAY } from '../story/roomLines.js';
 import { sfx } from '../audio/darkroomSounds.js';
 import { say } from '../core/say.js';

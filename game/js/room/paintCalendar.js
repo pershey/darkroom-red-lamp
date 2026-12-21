@@ -2,7 +2,7 @@
 // three of the rings are blue pencil instead. Pencil holds almost no red, so under the red
 // safelight it turns black while the printed rings fade into the paper.
 import { CALENDAR } from './layout.js';
-import { MONTH, PENCIL_DAYS } from '../story/puzzleKey.js';
+import { MONTH, PENCIL_DAYS } from '../story/clueChain.js';
 
 const PRINTED_RING = 'rgb(150,206,218)';
 const PENCIL_RING = 'rgb(16,168,204)';
@@ -43,7 +43,7 @@ export function paintCalendarFace(ctx, x, y, w, h) {
   const cw = (w * 0.88) / 7;
   const ch = (h * 0.47) / 5;
   const r = Math.min(cw, ch) * 0.42;
-  ctx.lineWidth = Math.max(1, r * 0.16);
+  ctx.lineWidth = Math.max(1.5, r * 0.26);
   for (let d = 1; d <= MONTH.days; d++) {
     const cell = d - 1 + MONTH.firstWeekday;
     const col = cell % 7;
