@@ -43,8 +43,13 @@ export function listenToPlayer(canvas, game) {
     if (w) turnWheel(game.s, w.wheel, ev.deltaY < 0 ? 1 : -1, game.clock);
   }, { passive: false });
 
+  // Space held: look around, every lock and clue tagged
+  window.addEventListener('keyup', (ev) => {
+    if (ev.key === ' ') game.lookHeld = false;
+  });
   window.addEventListener('keydown', (ev) => {
     wakeAudio();
+    if (ev.key === ' ') { ev.preventDefault(); game.lookHeld = true; return; }
     pressRoomKey(game, ev.key);
   });
 }

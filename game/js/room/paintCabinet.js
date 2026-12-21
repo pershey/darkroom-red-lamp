@@ -70,7 +70,7 @@ export function paintCabinet(ctx, s) {
       ctx.moveTo(x + 40, y + 290); ctx.lineTo(x + 140, y + 296);
       ctx.stroke();
     }
-    paintDialLock(ctx, x + w + 4, y + h / 2, 18, s.dial, true);
+    paintDialLock(ctx, x + w + 4, y + h / 2, 28, s.dial, true);
   }
 }
 

@@ -28,7 +28,7 @@ export function startDarkroom(canvas, shot) {
   // a read-only look at the room's state, for the play-test script
   window.__darkroom = { state: () => game.s, clock: () => game.clock };
 
-  const draw = () => paintFrame(ctx, scene, game.s, hoverOf(game, shot), game.clock);
+  const draw = () => paintFrame(ctx, scene, game.s, hoverOf(game, shot), game.clock, game.lookHeld);
   if (shot) {
     draw();
     requestAnimationFrame(() => { draw(); window.__shotReady = true; });

@@ -14,8 +14,8 @@ export function applyRoomLight(ctx, s, time) {
     ctx.fillRect(0, 0, ROOM_W, ROOM_H);
     const fall = ctx.createRadialGradient(LAMP.x, LAMP.y + 40, 60, LAMP.x, LAMP.y + 200, 820);
     fall.addColorStop(0, 'rgb(255,255,255)');
-    fall.addColorStop(0.55, 'rgb(150,150,150)');
-    fall.addColorStop(1, 'rgb(46,46,46)');
+    fall.addColorStop(0.55, 'rgb(205,205,205)');
+    fall.addColorStop(1, 'rgb(112,112,112)');
     ctx.fillStyle = fall;
     ctx.fillRect(0, 0, ROOM_W, ROOM_H);
     ctx.globalCompositeOperation = 'lighter';

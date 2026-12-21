@@ -15,6 +15,7 @@ import { paintCloseup, paintCloseupCaption } from '../ui/closeups.js';
 import { paintRoomHud, paintHoverOutline } from '../ui/roomHud.js';
 import { paintInventoryBar } from '../inventory/inventoryBar.js';
 import { isStalled } from '../hints/stallHint.js';
+import { paintLookAround, lookAroundAlpha } from '../ui/lookAround.js';
 import { paintDebrief } from '../ending/escapeDebrief.js';
 
 export function paintLitRoom(sctx, s, clock) {
@@ -38,11 +39,12 @@ export function paintLitRoom(sctx, s, clock) {
   }
 }
 
-export function paintFrame(ctx, scene, s, hover, clock) {
+export function paintFrame(ctx, scene, s, hover, clock, lookHeld = false) {
   paintLitRoom(scene.getContext('2d'), s, clock);
   ctx.drawImage(scene, 0, 0);
   paintHoverOutline(ctx, hover);
   paintCloseupCaption(ctx, s);
+  paintLookAround(ctx, s, lookAroundAlpha(s, lookHeld, clock));
   paintRoomHud(ctx, s, hover, clock);
   paintInventoryBar(ctx, s, isStalled(s, clock), clock);
   paintDebrief(ctx, s, clock);

@@ -13,7 +13,7 @@ export function setUpShot(s, name) {
     s.sawRings = true;
     s.dial = [2, 4, 7];
     s.selected = 'key';
-    s.hover = 'drawer';
+    s.showTags = true; // Space held: look around
     s.message = { text: 'Three pencil rings - 2, 4, 7 - opened the cabinet. Now the key from the stop bath.', at: SHOT_TIME - 0.5 };
   } else if (name === 'white') {
     open(s, { cabinet: true });
