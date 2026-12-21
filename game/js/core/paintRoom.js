@@ -15,6 +15,7 @@ import { paintCloseup, paintCloseupCaption } from '../ui/closeups.js';
 import { paintRoomHud, paintHoverOutline } from '../ui/roomHud.js';
 import { paintInventoryBar } from '../inventory/inventoryBar.js';
 import { isStalled } from '../hints/stallHint.js';
+import { paintProps, paintLitAccents } from '../room/paintProps.js';
 import { paintLookAround, lookAroundAlpha } from '../ui/lookAround.js';
 import { paintDebrief } from '../ending/escapeDebrief.js';
 
@@ -28,10 +29,12 @@ export function paintLitRoom(sctx, s, clock) {
   paintBench(sctx, s);
   paintEnlarger(sctx, s);
   paintTrays(sctx, s, clock);
+  paintProps(sctx, s);
   paintCloseup(sctx, s, clock);
   applyRoomLight(sctx, s, clock);
   paintExposureBeam(sctx, s);
   if (!s.closeup) paintDoorGlow(sctx, s, clock);
+  paintLitAccents(sctx, s, clock);
   // a sheet fogging: the room flashes pale for a moment
   if (s.fogFlash && clock - s.fogFlash < 0.6) {
     sctx.fillStyle = `rgba(255,255,250,${0.5 * (1 - (clock - s.fogFlash) / 0.6)})`;

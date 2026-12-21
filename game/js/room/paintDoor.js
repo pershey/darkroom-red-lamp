@@ -94,8 +94,8 @@ export function paintDoorGlow(ctx, s, time) {
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   const g = ctx.createRadialGradient(x + w / 2, y + 16, 2, x + w / 2, y + 16, 60);
-  g.addColorStop(0, 'rgba(60,255,120,0.35)');
-  g.addColorStop(1, 'rgba(60,255,120,0)');
+  g.addColorStop(0, 'rgba(150,255,120,0.5)');
+  g.addColorStop(1, 'rgba(150,255,120,0)');
   ctx.fillStyle = g;
   ctx.fillRect(x - 40, y - 40, w + 80, 110);
   ctx.restore();
@@ -109,6 +109,21 @@ export function paintDoorGlow(ctx, s, time) {
   ctx.textBaseline = 'middle';
   ctx.fillText((s.keypad + '----').slice(0, 4), x + w / 2, y + 17);
   ctx.shadowBlur = 0;
+  // backlit brass keys: the one bright, warm thing on the cold side of the room
+  const keys = '123456789C0E';
+  const kw = (w - 16) / 3;
+  const kh = (KEYPAD.h - 40) / 4;
+  ctx.font = `bold ${Math.round(kh * 0.62)}px Georgia, serif`;
+  for (let i = 0; i < 12; i++) {
+    const kx = x + 6 + (i % 3) * (kw + 2);
+    const ky = y + 32 + Math.floor(i / 3) * (kh + 2);
+    ctx.fillStyle = '#b8924f';
+    ctx.fillRect(kx, ky, kw, kh);
+    ctx.fillStyle = '#e8c77a';
+    ctx.fillRect(kx, ky, kw, 2);
+    ctx.fillStyle = '#20160a';
+    ctx.fillText(keys[i], kx + kw / 2, ky + kh / 2 + 1);
+  }
   // corridor light leaking under the door
   const pulse = 0.75 + Math.sin(time * 0.7) * 0.1;
   const L = ctx.createLinearGradient(0, DOOR.y + DOOR.h - 4, 0, DOOR.y + DOOR.h + 40);

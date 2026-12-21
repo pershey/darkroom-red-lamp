@@ -4,9 +4,12 @@ import { addItem } from '../inventory/items.js';
 
 export const SHOT_TIME = 12.4;
 
+// How far into a playthrough each moment falls (seconds), so the clock on screen reads as it would.
+const ELAPSED = { cover: 192, calendar: 48, white: 245, door: 580, escape: 600 };
+
 export function setUpShot(s, name) {
-  s.startedAt = 0;
-  s.lastProgressAt = SHOT_TIME;
+  s.startedAt = SHOT_TIME - (ELAPSED[name] ?? 0);
+  s.lastProgressAt = SHOT_TIME - 19;
   if (name === 'cover') {
     // red light: the pencil rings read black, the cabinet is open, the key from the stop bath is in hand
     open(s, { cabinet: true, key: true });

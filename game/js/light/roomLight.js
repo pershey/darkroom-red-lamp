@@ -11,18 +11,18 @@ export function applyRoomLight(ctx, s, time) {
   if (s.light === 'red') {
     ctx.globalCompositeOperation = 'multiply';
     // the safelight's pool is red; past it the room sinks into the cold blue-green of an unlit darkroom
-    const pool = ctx.createRadialGradient(LAMP.x - 80, LAMP.y + 200, 80, LAMP.x - 80, LAMP.y + 200, 650);
+    const pool = ctx.createRadialGradient(LAMP.x - 80, LAMP.y + 200, 80, LAMP.x - 80, LAMP.y + 200, 580);
     pool.addColorStop(0, 'rgb(255,52,38)');
-    pool.addColorStop(0.5, 'rgb(255,52,38)');
-    pool.addColorStop(0.6, 'rgb(130,72,84)');
-    pool.addColorStop(0.7, 'rgb(58,132,146)');
+    pool.addColorStop(0.52, 'rgb(255,52,38)');
+    pool.addColorStop(0.64, 'rgb(130,72,84)');
+    pool.addColorStop(0.76, 'rgb(58,132,146)');
     pool.addColorStop(1, 'rgb(50,120,134)');
     ctx.fillStyle = pool;
     ctx.fillRect(0, 0, ROOM_W, ROOM_H);
     const fall = ctx.createRadialGradient(LAMP.x, LAMP.y + 40, 60, LAMP.x, LAMP.y + 200, 820);
     fall.addColorStop(0, 'rgb(255,255,255)');
     fall.addColorStop(0.55, 'rgb(205,205,205)');
-    fall.addColorStop(1, 'rgb(112,112,112)');
+    fall.addColorStop(1, 'rgb(130,130,130)');
     ctx.fillStyle = fall;
     ctx.fillRect(0, 0, ROOM_W, ROOM_H);
     ctx.globalCompositeOperation = 'lighter';
@@ -36,12 +36,15 @@ export function applyRoomLight(ctx, s, time) {
   } else {
     const flicker = 0.93 + 0.07 * Math.sin(time * 37) * Math.sin(time * 3.1);
     ctx.globalCompositeOperation = 'multiply';
-    const v = Math.round(222 * flicker);
-    ctx.fillStyle = `rgb(${v - 10},${v + 10},${v - 16})`;
+    // a bare bulb: warm where it falls, the far corners left to a deep blue night
+    const v = Math.round(255 * flicker);
+    ctx.fillStyle = `rgb(${v},${Math.round(v * 0.94)},${Math.round(v * 0.84)})`;
     ctx.fillRect(0, 0, ROOM_W, ROOM_H);
-    const fall = ctx.createRadialGradient(BULB.x, BULB.y, 40, BULB.x - 200, BULB.y + 220, 1100);
+    const fall = ctx.createRadialGradient(BULB.x, BULB.y + 60, 40, BULB.x - 160, BULB.y + 260, 900);
     fall.addColorStop(0, 'rgb(255,255,255)');
-    fall.addColorStop(1, 'rgb(120,124,116)');
+    fall.addColorStop(0.35, 'rgb(236,232,226)');
+    fall.addColorStop(0.7, 'rgb(96,120,150)');
+    fall.addColorStop(1, 'rgb(40,58,84)');
     ctx.fillStyle = fall;
     ctx.fillRect(0, 0, ROOM_W, ROOM_H);
     ctx.globalCompositeOperation = 'lighter';

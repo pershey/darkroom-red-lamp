@@ -59,3 +59,16 @@ export const HINTS = {
   develop: 'Developer, then stop, then fixer - and keep the white bulb off until the print is fixed.',
   door: 'Compare the photograph with the shelf as it is now. The numbers on the labels, in the photo\'s order, open the door.',
 };
+
+// The one line at the top of the screen: what the room asks of you now.
+export const OBJECTIVES = {
+  calendar: 'Find what the safelight shows on the calendar',
+  dial: 'Set the cabinet dial to the ringed days',
+  key: 'Fish out what lies in the stop bath',
+  drawer: 'Open the bench drawer with the brass key',
+  negative: 'Load the last negative into the enlarger',
+  paper: 'Load photo paper under red light only',
+  expose: 'Expose the print with the enlarger',
+  develop: 'Develop, stop, fix - in that order',
+  door: 'Read the door code from the print and the shelf',
+};
