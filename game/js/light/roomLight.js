@@ -43,9 +43,9 @@ export function applyRoomLight(ctx, s, time) {
     // one pool of light on the bench and the trays; the walls beyond it sink into blue-green shadow
     const fall = ctx.createRadialGradient(800, 420, 30, 780, 400, 620);
     fall.addColorStop(0, 'rgb(255,246,222)');
-    fall.addColorStop(0.32, 'rgb(250,226,184)');
-    fall.addColorStop(0.62, 'rgb(64,140,152)');
-    fall.addColorStop(1, 'rgb(18,62,76)');
+    fall.addColorStop(0.34, 'rgb(255,222,168)');
+    fall.addColorStop(0.64, 'rgb(60,156,168)');
+    fall.addColorStop(1, 'rgb(26,84,100)');
     ctx.fillStyle = fall;
     ctx.fillRect(0, 0, ROOM_W, ROOM_H);
     ctx.globalCompositeOperation = 'lighter';
@@ -76,7 +76,7 @@ export function applyRoomLight(ctx, s, time) {
     ctx.fillRect(BULB.x - 90, 0, 180, 150);
   }
   ctx.restore();
-  paintVignette(ctx, s.light === 'red' ? 0.62 : 0.6);
+  paintVignette(ctx, s.light === 'red' ? 0.62 : 0.5);
 }
 
 // Under the safelight the baths are dark mirrors: the lamp's reflection hides whatever lies on the bottom.
