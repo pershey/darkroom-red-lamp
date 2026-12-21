@@ -10,7 +10,14 @@ export function applyRoomLight(ctx, s, time) {
   ctx.save();
   if (s.light === 'red') {
     ctx.globalCompositeOperation = 'multiply';
-    ctx.fillStyle = 'rgb(255,52,38)';
+    // the safelight's pool is red; past it the room sinks into the cold blue-green of an unlit darkroom
+    const pool = ctx.createRadialGradient(LAMP.x - 80, LAMP.y + 200, 80, LAMP.x - 80, LAMP.y + 200, 650);
+    pool.addColorStop(0, 'rgb(255,52,38)');
+    pool.addColorStop(0.5, 'rgb(255,52,38)');
+    pool.addColorStop(0.6, 'rgb(130,72,84)');
+    pool.addColorStop(0.7, 'rgb(58,132,146)');
+    pool.addColorStop(1, 'rgb(50,120,134)');
+    ctx.fillStyle = pool;
     ctx.fillRect(0, 0, ROOM_W, ROOM_H);
     const fall = ctx.createRadialGradient(LAMP.x, LAMP.y + 40, 60, LAMP.x, LAMP.y + 200, 820);
     fall.addColorStop(0, 'rgb(255,255,255)');
