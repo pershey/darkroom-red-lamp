@@ -72,3 +72,16 @@ export const OBJECTIVES = {
   develop: 'Develop, stop, fix - in that order',
   door: 'Read the door code from the print and the shelf',
 };
+
+// The darkroom log in the corner: every step of the chain, in order, ticked off as it is done.
+export const LOG_STEPS = [
+  ['calendar', 'Pencil rings on the calendar'],
+  ['dial', 'Cabinet dial · lock 1'],
+  ['key', 'Key from the stop bath'],
+  ['drawer', 'Bench drawer · lock 2'],
+  ['negative', 'Negative into the enlarger'],
+  ['paper', 'Paper on the easel, red light'],
+  ['expose', 'Expose the print'],
+  ['develop', 'Develop · stop · fix'],
+  ['door', 'Door code · lock 3'],
+];

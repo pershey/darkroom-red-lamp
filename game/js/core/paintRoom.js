@@ -17,6 +17,7 @@ import { paintInventoryBar } from '../inventory/inventoryBar.js';
 import { isStalled } from '../hints/stallHint.js';
 import { paintProps, paintLitAccents } from '../room/paintProps.js';
 import { paintLookAround, lookAroundAlpha } from '../ui/lookAround.js';
+import { paintDarkroomLog } from '../ui/darkroomLog.js';
 import { paintDebrief } from '../ending/escapeDebrief.js';
 
 export function paintLitRoom(sctx, s, clock) {
@@ -48,6 +49,7 @@ export function paintFrame(ctx, scene, s, hover, clock, lookHeld = false) {
   paintHoverOutline(ctx, hover);
   paintCloseupCaption(ctx, s);
   paintLookAround(ctx, s, lookAroundAlpha(s, lookHeld, clock));
+  paintDarkroomLog(ctx, s);
   paintRoomHud(ctx, s, hover, clock);
   paintInventoryBar(ctx, s, isStalled(s, clock), clock);
   paintDebrief(ctx, s, clock);

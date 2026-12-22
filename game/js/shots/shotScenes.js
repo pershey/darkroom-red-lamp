@@ -5,7 +5,7 @@ import { addItem } from '../inventory/items.js';
 export const SHOT_TIME = 12.4;
 
 // How far into a playthrough each moment falls (seconds), so the clock on screen reads as it would.
-const ELAPSED = { cover: 192, calendar: 48, white: 245, door: 580, escape: 600 };
+const ELAPSED = { cover: 192, calendar: 48, white: 245, last: 548, door: 580, escape: 600 };
 
 export function setUpShot(s, name) {
   s.startedAt = SHOT_TIME - (ELAPSED[name] ?? 0);
@@ -42,6 +42,19 @@ export function setUpShot(s, name) {
     s.keypad = '13';
     s.dial = [2, 4, 7];
     s.message = { text: 'Tall, cone, flask, jug - as they stood in the photograph.', at: SHOT_TIME - 0.5 };
+  } else if (name === 'last') {
+    // white light, late in the chain: two locks open, the print fixed and in hand, only the door left
+    open(s, { cabinet: true, key: true, drawer: true });
+    s.negativeInDrawer = false;
+    s.carrier = true;
+    s.print = true;
+    addItem(s, 'print');
+    s.light = 'white';
+    s.dial = [2, 4, 7];
+    s.selected = 'print';
+    s.hover = 'keypad';
+    s.showTags = true;
+    s.message = { text: 'The print remembers how the shelf stood. The shelf has been moved since.', at: SHOT_TIME - 0.5 };
   } else if (name === 'escape') {
     open(s, { cabinet: true, key: true, drawer: true });
     s.negativeInDrawer = false;

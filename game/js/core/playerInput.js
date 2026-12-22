@@ -1,5 +1,5 @@
 // Mouse and keyboard: clicks on the room, the close looks and the inventory strip, the dial's scroll wheel,
-// and the keys (L light, H hint, 1-8 items, Esc step back, digits on the keypad, R to play again).
+// and the keys (L light, H hint, J log, Space look around, 1-8 items, Esc step back, digits on the keypad, R to play again).
 import { ROOM_W, ROOM_H, VIEW_H, hotspotAt } from '../room/layout.js';
 import { freshRoom, progress } from './roomState.js';
 import { actOn, toggleLight } from './roomActions.js';
@@ -90,6 +90,7 @@ function pressRoomKey(game, k) {
   }
   if (s.closeup === 'dial' && /^[1-3]$/.test(k)) { turnWheel(s, Number(k) - 1, 1, now); return; }
   if (k === 'l' || k === 'L') { toggleLight(s, now); return; }
+  if (k === 'j' || k === 'J') { s.logHidden = !s.logHidden; return; }
   if (k === 'h' || k === 'H') { askHint(s, now); return; }
   if (/^[1-8]$/.test(k)) {
     const id = s.inventory[Number(k) - 1];

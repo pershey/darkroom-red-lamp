@@ -44,9 +44,9 @@ export function paintDoor(ctx, s, time) {
   ctx.fillRect(x + w - 34, y + h * 0.5, 12, 40);
   ctx.fillStyle = '#6b6a64';
   ctx.fillRect(x + w - 6, y + h * 0.5 + 10, 16, 14);
-  // the tape note
+  // the tape note, low on the door at eye level for someone kneeling by the shelf
   ctx.save();
-  ctx.translate(x + w / 2, y + 120);
+  ctx.translate(x + w / 2, y + 330);
   ctx.rotate(-0.04);
   ctx.fillStyle = '#d8cfa8';
   ctx.fillRect(-70, -16, 140, 32);

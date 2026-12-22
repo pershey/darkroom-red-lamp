@@ -41,11 +41,11 @@ export function applyRoomLight(ctx, s, time) {
     ctx.fillStyle = `rgb(${v},${Math.round(v * 0.94)},${Math.round(v * 0.84)})`;
     ctx.fillRect(0, 0, ROOM_W, ROOM_H);
     // one pool of light on the bench and the trays; the walls beyond it sink into blue-green shadow
-    const fall = ctx.createRadialGradient(800, 420, 30, 780, 400, 620);
-    fall.addColorStop(0, 'rgb(255,246,222)');
-    fall.addColorStop(0.34, 'rgb(255,222,168)');
-    fall.addColorStop(0.64, 'rgb(60,156,168)');
-    fall.addColorStop(1, 'rgb(26,84,100)');
+    const fall = ctx.createRadialGradient(800, 400, 30, 790, 390, 610);
+    fall.addColorStop(0, 'rgb(255,248,226)');
+    fall.addColorStop(0.32, 'rgb(255,220,160)');
+    fall.addColorStop(0.62, 'rgb(58,156,170)');
+    fall.addColorStop(1, 'rgb(22,74,90)');
     ctx.fillStyle = fall;
     ctx.fillRect(0, 0, ROOM_W, ROOM_H);
     ctx.globalCompositeOperation = 'lighter';

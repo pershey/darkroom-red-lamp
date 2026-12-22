@@ -1,6 +1,6 @@
 [
-  { "name": "1-white-bulb-stop-bath.jpg", "query": "?shot=white" },
+  { "name": "1-darkroom-last-lock.jpg", "query": "?shot=last" },
   { "name": "2-calendar-under-red-light.jpg", "query": "?shot=calendar" },
-  { "name": "3-darkroom-safelight.jpg", "query": "?shot=cover" },
+  { "name": "3-white-bulb-stop-bath.jpg", "query": "?shot=white" },
   { "name": "4-print-and-keypad.jpg", "query": "?shot=door" }
 ]
